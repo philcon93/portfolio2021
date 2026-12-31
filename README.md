@@ -1,34 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Goat Thoughts
 
-## Getting Started
+Phil Connah's portfolio: what I'm building, what I've made, and where I've worked. Live at [philconnah.vercel.app](https://philconnah.vercel.app).
 
-First, run the development server:
+Laid out like [product-template](https://github.com/philcon93/product-template), without the parts a portfolio doesn't need (database, email, waitlist). See [AGENTS.md](AGENTS.md) for the layout and rules.
 
-```bash
-npm run dev
-# or
-yarn dev
+## Add a product or project
+
+1. Add `apps/web/content/products/<slug>.md` or `apps/web/content/projects/<slug>.md`.
+2. Add a 1280×800 image under `apps/web/public/img/products` or `apps/web/public/img/projects`.
+
+```markdown
+---
+title: Tōrō
+created: "2026-12-30"
+image: /img/products/toro.webp
+imageAlt: What the image shows, for people who can't see it
+status: Live
+url: https://toro-plum.vercel.app
+---
+
+Two or three sentences in Markdown.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`created` is the day of the repo's first commit; pages show the month and year, newest first. `status` is `Live`, `Waitlist` or `Coming soon`. Leave out `status` or `url` when there isn't one. The build fails if a field is wrong.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+The About page's bio, skills, jobs and education are in `apps/web/content/about.ts`.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Local development
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+pnpm install
+cp .env.example apps/web/.env.local   # optional: leave the key blank to run without analytics
+pnpm dev
+```
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+pnpm check && pnpm test:e2e
+```
