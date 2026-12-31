@@ -16,7 +16,7 @@ A static portfolio site. It follows the studio's [product-template](https://gith
 
 ## Commands
 
-Scripts live in the root [`package.json`](package.json). Unwritten verification conventions: [docs/agent-workflow.md](docs/agent-workflow.md). Shared lint, hooks and CI: [philcon93/dev-config](https://github.com/philcon93/dev-config).
+Scripts live in the root [`package.json`](package.json). How to verify work: [shared agent workflow](https://raw.githubusercontent.com/philcon93/dev-config/main/docs/agent-workflow.md). Shared lint, hooks and CI: [philcon93/dev-config](https://github.com/philcon93/dev-config).
 
 Reviewers: [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
