@@ -31,7 +31,7 @@ This is Next.js 16. APIs differ from older versions: read the relevant guide in 
 ## Content rules
 
 - Describe only what an item's own repo or site shows. Never invent users, numbers or features.
-- `anniversary` is a personal page. Never add its address, its repo's name, photos or anyone's name.
+- `anniversary` is a personal page. Never add its address, its repo's name, anyone's name, or photos beyond the one screenshot Phil chose.
 
 ## Never
 
