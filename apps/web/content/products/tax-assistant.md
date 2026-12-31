@@ -2,7 +2,7 @@
 title: Tax Assistant
 created: "2026-12-31"
 image: /img/products/tax-assistant.webp
-imageAlt: The words Tax Assistant
+imageAlt: Tax Assistant's year overview, with sample income, tax withheld and evidence still to review
 status: Coming soon
 ---
 
