@@ -1,3 +1,5 @@
+- [ ] Deploy latest commit to Vercel Preview
+
 ## Summary
 
 <!-- What changed and why. Shared checks live in https://github.com/philcon93/dev-config. -->
