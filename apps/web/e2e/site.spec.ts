@@ -36,12 +36,22 @@ test("a product card opens its page, and the page opens the site in a new tab", 
   await expect(site).toHaveAttribute("target", "_blank");
 });
 
+test("Tax Ledger is linked from its existing product page", async ({ page }) => {
+  await page.goto("/products");
+  const card = page.getByRole("main").getByRole("listitem").filter({ hasText: "Tax Ledger" });
+  await expect(card).toContainText("Waitlist");
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL("/products/tax-assistant");
+  await expect(page.getByRole("heading", { level: 1, name: "Tax Ledger" })).toBeVisible();
+  const link = page.getByRole("link", { name: "Visit Tax Ledger" });
+  await expect(link).toHaveAttribute("href", "https://tax-assistant-rho.vercel.app");
+  await expect(link).toHaveAttribute("target", "_blank");
+});
+
 test("items without a site have no link out", async ({ page }) => {
-  for (const path of ["/products/tax-assistant", "/projects/anniversary"]) {
-    await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
-  }
+  await page.goto("/projects/anniversary");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
 });
 
 test("projects are listed newest first", async ({ page }) => {
